@@ -12,11 +12,11 @@ Chrome extension that fills a job application form from a profile stored in the 
 ## Try the sample form
 
 1. Click the jobHunter icon.
-2. Click **Load fake sample**, then **Save profile**. The sample profile is fake (`Alex Example`, `alex.example@example.com`).
-3. Click **Open sample form**.
-4. Click the jobHunter icon again, then **Fill this page**.
-5. Check the filled fields. Answer the extra questions jobHunter asks, then save. Those answers are reused the next time you fill.
-6. Submit only if you choose to. The extension does not click **Submit application**.
+2. Click **Load sample**, then **Save**. The sample profile is fake (`Alex Example`, `alex.example@example.com`).
+3. Click **Sample**.
+4. Click the jobHunter icon again, then **Fill**.
+5. Check the filled fields. Answer any extra questions, then save. Those answers are reused next time.
+6. Submit only if you choose to. The extension does not click **Submit**.
 
 The profile lives in `chrome.storage.local`. There is no account and no server.
 

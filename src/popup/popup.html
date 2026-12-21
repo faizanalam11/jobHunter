@@ -9,21 +9,21 @@
   <body>
     <header>
       <h1>jobHunter</h1>
-      <p>Fill the open form from this profile. The extension never submits.</p>
+      <div class="toolbar">
+        <button id="fill-page" type="button">Fill</button>
+        <button id="open-sample" type="button" class="quiet">Sample</button>
+      </div>
     </header>
-
-    <div class="toolbar">
-      <button id="fill-page" type="button">Fill this page</button>
-      <button id="open-sample" type="button" class="secondary">Open sample form</button>
-    </div>
     <p id="status" class="status" role="status"></p>
 
     <form id="profile-form">
-      <section>
-        <h2>Contact</h2>
-        <label>Full name <input name="name" autocomplete="name" /></label>
-        <label>First name <input name="firstName" /></label>
-        <label>Last name <input name="lastName" /></label>
+      <details open>
+        <summary>Contact</summary>
+        <label>Name <input name="name" autocomplete="name" /></label>
+        <div class="row">
+          <label>First <input name="firstName" /></label>
+          <label>Last <input name="lastName" /></label>
+        </div>
         <label>Email <input name="email" type="email" /></label>
         <label>Phone <input name="phone" /></label>
         <label>Address <input name="address" /></label>
@@ -35,44 +35,37 @@
           <label>Postal code <input name="postalCode" /></label>
           <label>Country <input name="country" /></label>
         </div>
-      </section>
+      </details>
 
-      <section>
-        <h2>Links</h2>
+      <details>
+        <summary>Links</summary>
         <label>Portfolio <input name="portfolio" /></label>
         <label>LinkedIn <input name="linkedin" /></label>
         <label>GitHub <input name="github" /></label>
         <label>Website <input name="website" /></label>
-      </section>
+      </details>
 
-      <section>
-        <div class="section-head">
-          <h2>Experience</h2>
-          <button id="add-experience" type="button" class="secondary">Add job</button>
-        </div>
-        <p class="hint">Newest start date is saved first and filled first.</p>
+      <details>
+        <summary>Experience</summary>
         <div id="experience-list"></div>
-      </section>
+        <button id="add-experience" type="button" class="quiet">Add job</button>
+      </details>
 
-      <section>
-        <div class="section-head">
-          <h2>Education</h2>
-          <button id="add-education" type="button" class="secondary">Add school</button>
-        </div>
-        <p class="hint">Newest start date is saved first and filled first.</p>
+      <details>
+        <summary>Education</summary>
         <div id="education-list"></div>
-      </section>
+        <button id="add-education" type="button" class="quiet">Add school</button>
+      </details>
 
-      <section>
-        <h2>Saved answers</h2>
-        <p class="hint">Answers collected from forms. Edit or remove them here.</p>
+      <details>
+        <summary>Saved answers</summary>
         <div id="answers-list"></div>
-      </section>
+      </details>
 
       <div class="toolbar sticky">
-        <button type="submit">Save profile</button>
-        <button id="load-sample" type="button" class="secondary">Load fake sample</button>
-        <button id="clear-profile" type="button" class="danger">Clear</button>
+        <button type="submit">Save</button>
+        <button id="load-sample" type="button" class="quiet">Load sample</button>
+        <button id="clear-profile" type="button" class="quiet">Clear</button>
       </div>
     </form>
 

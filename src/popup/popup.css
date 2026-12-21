@@ -1,7 +1,7 @@
 :root {
-  color: #134e4a;
-  background: #f0fdfa;
-  font: 13px/1.4 system-ui, -apple-system, Segoe UI, sans-serif;
+  color: #111;
+  background: #fff;
+  font: 13px/1.35 system-ui, -apple-system, Segoe UI, sans-serif;
 }
 
 * {
@@ -11,50 +11,41 @@
 html,
 body {
   margin: 0;
-  width: 380px;
-  max-height: 580px;
+  width: 320px;
+  max-height: 520px;
   overflow-x: hidden;
   overflow-y: auto;
 }
 
 header {
-  padding: 14px 14px 8px;
-  background: #0f766e;
-  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 h1 {
-  margin: 0 0 4px;
-  font-size: 18px;
-}
-
-header p,
-.hint {
-  margin: 0;
-  opacity: 0.9;
-}
-
-h2 {
   margin: 0;
   font-size: 14px;
+  font-weight: 600;
 }
 
-section {
-  padding: 12px 14px;
-  border-bottom: 1px solid #ccfbf1;
+details {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
 }
 
-.section-head,
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
 .toolbar,
 .row {
   display: flex;
   gap: 8px;
-}
-
-.section-head {
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
 }
 
 .row label {
@@ -63,72 +54,61 @@ section {
 
 label {
   display: block;
-  margin: 8px 0;
-  font-weight: 600;
+  margin: 6px 0;
+  color: #444;
 }
 
 input,
 textarea {
   display: block;
   width: 100%;
-  margin-top: 4px;
-  padding: 7px 8px;
-  border: 1px solid #99f6e4;
-  border-radius: 8px;
+  margin-top: 3px;
+  padding: 6px 7px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
   font: inherit;
-  font-weight: 400;
-  background: #ffffff;
+  color: #111;
+  background: #fff;
 }
 
 textarea {
-  min-height: 64px;
+  min-height: 52px;
   resize: vertical;
 }
 
 button {
-  border: 0;
-  border-radius: 8px;
-  padding: 8px 10px;
+  border: 1px solid #111;
+  border-radius: 4px;
+  padding: 6px 8px;
   font: inherit;
   cursor: pointer;
-  background: #0f766e;
-  color: #ffffff;
+  background: #111;
+  color: #fff;
 }
 
-button.secondary {
-  background: #ccfbf1;
-  color: #134e4a;
-}
-
-button.danger {
-  background: #fecaca;
-  color: #7f1d1d;
-}
-
-.toolbar {
-  padding: 10px 14px;
-  flex-wrap: wrap;
+button.quiet {
+  background: #fff;
+  color: #111;
+  border-color: #ccc;
 }
 
 .toolbar.sticky {
   position: sticky;
   bottom: 0;
-  background: #f0fdfa;
-  border-top: 1px solid #ccfbf1;
+  padding: 8px 12px;
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
 }
 
 .status {
-  min-height: 1.2em;
-  margin: 0 14px 4px;
-  color: #0f766e;
+  min-height: 1em;
+  margin: 6px 12px 0;
+  color: #555;
 }
 
 .card {
   margin: 8px 0;
-  padding: 8px;
-  border: 1px solid #99f6e4;
-  border-radius: 10px;
-  background: #ffffff;
+  padding: 0;
 }
 
 .card-head {
@@ -141,10 +121,10 @@ button.danger {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 6px;
-  margin: 8px 0;
+  align-items: end;
+  margin: 6px 0;
 }
 
 .muted {
-  color: #0f766e;
-  font-weight: 400;
+  color: #666;
 }

@@ -5,8 +5,7 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    statusEl.textContent =
-      "The sample form was submitted. jobHunter should never do this; only you should click Submit.";
+    statusEl.textContent = "Submitted by you. The extension did not submit this form.";
   });
 
   function removePanel() {
@@ -59,16 +58,14 @@
   function showQuestions(unmatched, profile) {
     removePanel();
     if (!unmatched.length) {
-      showStatus(
-        "Filled every field this profile could match. Review the form, then submit it yourself."
-      );
+      showStatus("Filled. Review the form, then submit it yourself.");
       return;
     }
     const panel = document.createElement("div");
     panel.id = "jobhunter-panel";
     panel.innerHTML =
       "<header><strong>jobHunter</strong><button class='jobhunter-close' type='button' aria-label='Close'>×</button></header>" +
-      "<div class='jobhunter-body'><p>These fields are not in your profile yet. Answer once and jobHunter will reuse them next time. The form is never submitted.</p>" +
+      "<div class='jobhunter-body'><p>Missing from your profile. Answers are saved for next time.</p>" +
       unmatched
         .map(function (item, i) {
           return (
@@ -80,7 +77,7 @@
           );
         })
         .join("") +
-      "<div class='jobhunter-actions'><button class='jobhunter-primary' type='button' data-save>Save answers</button><button class='jobhunter-secondary' type='button' data-skip>Skip</button></div></div>";
+      "<div class='jobhunter-actions'><button class='jobhunter-primary' type='button' data-save>Save</button><button class='jobhunter-secondary' type='button' data-skip>Skip</button></div></div>";
 
     panel.querySelector(".jobhunter-close").addEventListener("click", removePanel);
     panel.querySelector("[data-skip]").addEventListener("click", removePanel);
@@ -100,9 +97,7 @@
       });
       JobHunter.saveProfile(JobHunter.applyAnswers(profile, answers)).then(
         function () {
-          showStatus(
-            "Saved. Those answers will be reused next time. Review the form, then submit it yourself."
-          );
+          showStatus("Saved. Review the form, then submit it yourself.");
         }
       );
     });

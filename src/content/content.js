@@ -21,7 +21,7 @@
   function showQuestions(unmatched, profile) {
     removePanel();
     if (!unmatched.length) {
-      showStatus("Filled every field this profile could match. Review the form, then submit it yourself.");
+      showStatus("Filled. Review the form, then submit it yourself.");
       return;
     }
 
@@ -43,10 +43,10 @@
     panel.innerHTML =
       "<header><strong>jobHunter</strong><button class='jobhunter-close' type='button' aria-label='Close'>×</button></header>" +
       "<div class='jobhunter-body'>" +
-      "<p>These fields are not in your profile yet. Answer once and jobHunter will reuse them next time. The form is never submitted.</p>" +
+      "<p>Missing from your profile. Answers are saved for next time.</p>" +
       fieldsHtml +
       "<div class='jobhunter-actions'>" +
-      "<button class='jobhunter-primary' type='button' data-save>Save answers</button>" +
+      "<button class='jobhunter-primary' type='button' data-save>Save</button>" +
       "<button class='jobhunter-secondary' type='button' data-skip>Skip</button>" +
       "</div></div>";
 
@@ -68,7 +68,7 @@
       });
       const next = JobHunter.applyAnswers(profile, answers);
       JobHunter.saveProfile(next).then(function () {
-        showStatus("Saved. Those answers will be reused next time. Review the form, then submit it yourself.");
+        showStatus("Saved. Review the form, then submit it yourself.");
       });
     });
     document.documentElement.appendChild(panel);
