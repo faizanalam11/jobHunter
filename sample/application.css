@@ -1,0 +1,189 @@
+:root {
+  color: #134e4a;
+  background: #f8fafc;
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #0f766e;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 6px 0 8px;
+}
+
+.lede {
+  margin-top: 0;
+}
+
+fieldset {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+
+textarea {
+  min-height: 88px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.row label {
+  flex: 1;
+}
+
+button[type="submit"] {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #0f766e;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.status {
+  min-height: 1.4em;
+  font-weight: 600;
+}
+
+.jobhunter-filled {
+  outline: 2px solid #0f766e;
+  outline-offset: 1px;
+}
+
+#jobhunter-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  background: #ffffff;
+  color: #134e4a;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(15, 118, 110, 0.18);
+  font: 14px/1.4 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+#jobhunter-panel * {
+  box-sizing: border-box;
+}
+
+#jobhunter-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+#jobhunter-panel .jobhunter-body {
+  padding: 12px 14px 14px;
+}
+
+#jobhunter-panel p {
+  margin: 0 0 10px;
+}
+
+#jobhunter-panel label {
+  display: block;
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+#jobhunter-panel input,
+#jobhunter-panel textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #99f6e4;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+
+#jobhunter-panel .jobhunter-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#jobhunter-panel button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#jobhunter-panel .jobhunter-primary {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+#jobhunter-panel .jobhunter-secondary {
+  background: #ccfbf1;
+  color: #134e4a;
+}
+
+#jobhunter-panel .jobhunter-close {
+  background: transparent;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 4px;
+}
