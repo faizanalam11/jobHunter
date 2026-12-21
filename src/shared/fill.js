@@ -199,22 +199,22 @@
 
   function nextIndex(state, group, key) {
     if (group === "experience") {
-      if (key === "company") {
-        if (state.experienceStarted) state.experienceIndex += 1;
-        state.experienceStarted = true;
-      } else if (!state.experienceStarted) {
-        state.experienceStarted = true;
+      if (state.experienceSeen[key]) {
+        state.experienceIndex += 1;
+        state.experienceSeen = {};
       }
+      state.experienceSeen[key] = true;
+      state.experienceStarted = true;
       state.mode = "experience";
       return state.experienceIndex;
     }
     if (group === "education") {
-      if (key === "school") {
-        if (state.educationStarted) state.educationIndex += 1;
-        state.educationStarted = true;
-      } else if (!state.educationStarted) {
-        state.educationStarted = true;
+      if (state.educationSeen[key]) {
+        state.educationIndex += 1;
+        state.educationSeen = {};
       }
+      state.educationSeen[key] = true;
+      state.educationStarted = true;
       state.mode = "education";
       return state.educationIndex;
     }
@@ -271,6 +271,8 @@
       educationIndex: 0,
       experienceStarted: false,
       educationStarted: false,
+      experienceSeen: {},
+      educationSeen: {},
     };
     const occurrences = {};
     const filled = [];
