@@ -29,12 +29,12 @@
     card.innerHTML =
       "<div class='card-head'><strong>Job " +
       (index + 1) +
-      "</strong><button type='button' class='danger' data-remove>Remove</button></div>" +
+      "</strong><button type='button' class='quiet' data-remove>Remove</button></div>" +
       "<label>Company <input data-field='company' /></label>" +
-      "<label>Role / position / title <input data-field='role' /></label>" +
-      "<div class='row'><label>Start date <input data-field='startDate' placeholder='YYYY-MM' /></label>" +
-      "<label>End date <input data-field='endDate' placeholder='YYYY-MM or blank' /></label></div>" +
-      "<label>Description / summary <textarea data-field='description'></textarea></label>";
+      "<label>Role <input data-field='role' /></label>" +
+      "<div class='row'><label>Start <input data-field='startDate' placeholder='YYYY-MM' /></label>" +
+      "<label>End <input data-field='endDate' placeholder='YYYY-MM' /></label></div>" +
+      "<label>Description <textarea data-field='description'></textarea></label>";
     card.querySelector("[data-field='company']").value = entry.company || "";
     card.querySelector("[data-field='role']").value = entry.role || "";
     card.querySelector("[data-field='startDate']").value = entry.startDate || "";
@@ -54,12 +54,12 @@
     card.innerHTML =
       "<div class='card-head'><strong>School " +
       (index + 1) +
-      "</strong><button type='button' class='danger' data-remove>Remove</button></div>" +
-      "<label>School / university / college <input data-field='school' /></label>" +
+      "</strong><button type='button' class='quiet' data-remove>Remove</button></div>" +
+      "<label>School <input data-field='school' /></label>" +
       "<label>Degree <input data-field='degree' /></label>" +
       "<label>Field <input data-field='field' /></label>" +
-      "<div class='row'><label>Start date <input data-field='startDate' placeholder='YYYY-MM' /></label>" +
-      "<label>End date <input data-field='endDate' placeholder='YYYY-MM or blank' /></label></div>" +
+      "<div class='row'><label>Start <input data-field='startDate' placeholder='YYYY-MM' /></label>" +
+      "<label>End <input data-field='endDate' placeholder='YYYY-MM' /></label></div>" +
       "<label>Summary <textarea data-field='summary'></textarea></label>";
     card.querySelector("[data-field='school']").value = entry.school || "";
     card.querySelector("[data-field='degree']").value = entry.degree || "";
@@ -95,7 +95,7 @@
     answersList.innerHTML = "";
     const keys = Object.keys(answers || {});
     if (!keys.length) {
-      answersList.innerHTML = "<p class='muted'>No saved answers yet.</p>";
+      answersList.innerHTML = "<p class='muted'>None yet.</p>";
       return;
     }
     keys.sort().forEach(function (key) {
@@ -105,7 +105,7 @@
         "<label>" +
         escapeHtml(key) +
         "<input data-answer-key='' /></label>" +
-        "<button type='button' class='danger' data-remove-answer>Remove</button>";
+        "<button type='button' class='quiet' data-remove-answer>Remove</button>";
       const input = row.querySelector("input");
       input.setAttribute("data-answer-key", key);
       input.value = answers[key] || "";
@@ -211,12 +211,12 @@
 
   document.getElementById("load-sample").addEventListener("click", function () {
     renderProfile(JobHunter.fakeSampleProfile());
-    setStatus("Loaded a fake sample profile. Click Save profile to keep it.");
+    setStatus("Sample loaded. Save to keep it.");
   });
 
   document.getElementById("clear-profile").addEventListener("click", function () {
     renderProfile(JobHunter.emptyProfile());
-    setStatus("Cleared the form. Click Save profile to store the empty profile.");
+    setStatus("Cleared. Save to keep it empty.");
   });
 
   document.getElementById("open-sample").addEventListener("click", function () {
@@ -232,27 +232,19 @@
     if (isSampleUrl(tab.url)) {
       chrome.runtime.sendMessage({ type: "JOBHUNTER_FILL" }, function (response) {
         if (chrome.runtime.lastError || !response || !response.ok) {
-          setStatus("Open the sample form tab, then click Fill this page.");
+          setStatus("Open the sample form, then click Fill.");
           return;
         }
-        setStatus(
-          "Filled " +
-            response.result.filled +
-            " fields. Answer any remaining questions on the page."
-        );
+        setStatus("Filled " + response.result.filled + " fields.");
       });
       return;
     }
     chrome.tabs.sendMessage(tab.id, { type: "JOBHUNTER_FILL" }, function (response) {
       if (chrome.runtime.lastError || !response || !response.ok) {
-        setStatus("This page cannot be filled. Try a regular http(s) application form.");
+        setStatus("This page cannot be filled.");
         return;
       }
-      setStatus(
-        "Filled " +
-          response.result.filled +
-          " fields. Answer any remaining questions on the page."
-      );
+      setStatus("Filled " + response.result.filled + " fields.");
     });
   });
 
@@ -261,7 +253,7 @@
     const next = collectProfile();
     JobHunter.saveProfile(next).then(function (saved) {
       renderProfile(saved);
-      setStatus("Profile saved in this browser.");
+      setStatus("Saved.");
     });
   });
 
