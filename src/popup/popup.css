@@ -1,0 +1,150 @@
+:root {
+  color: #134e4a;
+  background: #f0fdfa;
+  font: 13px/1.4 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 380px;
+  max-height: 580px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+header {
+  padding: 14px 14px 8px;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+header p,
+.hint {
+  margin: 0;
+  opacity: 0.9;
+}
+
+h2 {
+  margin: 0;
+  font-size: 14px;
+}
+
+section {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ccfbf1;
+}
+
+.section-head,
+.toolbar,
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.section-head {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.row label {
+  flex: 1;
+}
+
+label {
+  display: block;
+  margin: 8px 0;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 8px;
+  border: 1px solid #99f6e4;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+  background: #ffffff;
+}
+
+textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+button.secondary {
+  background: #ccfbf1;
+  color: #134e4a;
+}
+
+button.danger {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+
+.toolbar {
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.toolbar.sticky {
+  position: sticky;
+  bottom: 0;
+  background: #f0fdfa;
+  border-top: 1px solid #ccfbf1;
+}
+
+.status {
+  min-height: 1.2em;
+  margin: 0 14px 4px;
+  color: #0f766e;
+}
+
+.card {
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.answer-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.muted {
+  color: #0f766e;
+  font-weight: 400;
+}

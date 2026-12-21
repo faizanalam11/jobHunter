@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample job application</title>
+    <link rel="stylesheet" href="application.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">jobHunter sample form</p>
+      <h1>Software Engineer application</h1>
+      <p class="lede">
+        Use this page to try the extension. Load the fake sample profile in the
+        popup, then click <strong>Fill this page</strong>. jobHunter fills
+        matching fields and stops. It never clicks Submit.
+      </p>
+
+      <form id="application-form" action="#" method="post">
+        <fieldset>
+          <legend>Contact</legend>
+          <label>Full name <input name="full_name" autocomplete="name" /></label>
+          <label>First name <input name="first_name" /></label>
+          <label>Last name <input name="last_name" /></label>
+          <label>E-mail <input name="email" type="email" /></label>
+          <label>Mobile <input name="mobile" /></label>
+          <label>Street address <input name="address" /></label>
+          <div class="row">
+            <label>City <input name="city" /></label>
+            <label>State <input name="state" /></label>
+          </div>
+          <div class="row">
+            <label>Postal code <input name="postal_code" /></label>
+            <label>Country <input name="country" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Links</legend>
+          <label>Portfolio URL <input name="portfolio" /></label>
+          <label>LinkedIn <input name="linkedin" /></label>
+          <label>GitHub <input name="github" /></label>
+          <label>Personal website <input name="website" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Work experience</legend>
+          <label>Company <input name="job_company_1" /></label>
+          <label>Job title <input name="job_title_1" /></label>
+          <div class="row">
+            <label>Start date <input name="job_start_1" type="month" /></label>
+            <label>End date <input name="job_end_1" type="month" /></label>
+          </div>
+          <label>Responsibilities <textarea name="job_duties_1"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Work experience</legend>
+          <label>Employer <input name="job_company_2" /></label>
+          <label>Position <input name="job_position_2" /></label>
+          <div class="row">
+            <label>Start date <input name="job_start_2" type="month" /></label>
+            <label>End date <input name="job_end_2" type="month" /></label>
+          </div>
+          <label>Summary <textarea name="job_summary_2"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Education</legend>
+          <label>University <input name="school_1" /></label>
+          <label>Degree <input name="degree_1" /></label>
+          <label>Field of study <input name="major_1" /></label>
+          <div class="row">
+            <label>Start date <input name="edu_start_1" type="month" /></label>
+            <label>End date <input name="edu_end_1" type="month" /></label>
+          </div>
+          <label>Summary <textarea name="edu_summary_1"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Education</legend>
+          <label>College <input name="school_2" /></label>
+          <label>Degree <input name="degree_2" /></label>
+          <label>Major <input name="major_2" /></label>
+          <div class="row">
+            <label>Start date <input name="edu_start_2" type="month" /></label>
+            <label>End date <input name="edu_end_2" type="month" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Additional questions</legend>
+          <label>
+            Are you authorized to work in this country?
+            <select name="work_authorization">
+              <option value="">Select</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </label>
+          <label>Notice period <input name="notice_period" /></label>
+          <label>
+            Why are you interested in this role?
+            <textarea name="interest"></textarea>
+          </label>
+        </fieldset>
+
+        <button type="submit">Submit application</button>
+      </form>
+
+      <p id="submit-status" class="status" role="status"></p>
+    </main>
+
+    <script src="../src/shared/defaults.js"></script>
+    <script src="../src/shared/aliases.js"></script>
+    <script src="../src/shared/profile.js"></script>
+    <script src="../src/shared/fill.js"></script>
+    <script src="application.js"></script>
+  </body>
+</html>
