@@ -221,17 +221,6 @@
     return 0;
   }
 
-  function shouldAsk(profile, match, index) {
-    if (!match.key) return true;
-    if (match.group === "experience") {
-      return !profile.experience[index];
-    }
-    if (match.group === "education") {
-      return !profile.education[index];
-    }
-    return true;
-  }
-
   function valueForMatch(profile, match, index) {
     if (match.group === "contact" || match.group === "link") {
       return JobHunter.profileValue(profile, match.key);
@@ -321,7 +310,7 @@
         const wrote = setNativeValue(el, value);
         if (wrote) filled.push(item);
         else unmatched.push(item);
-      } else if (!currentValue(el) && shouldAsk(normalized, match, index)) {
+      } else if (!currentValue(el)) {
         unmatched.push(item);
       }
     });

@@ -80,6 +80,33 @@ assert.ok(
   })
 );
 
+const blankDescription = JobHunter.fakeSampleProfile();
+blankDescription.experience[0].description = "";
+window.document.querySelector("[name='job_duties_1']").value = "";
+const blankResult = JobHunter.fillPage(window.document, blankDescription);
+assert.strictEqual(value("job_duties_1"), "");
+assert.ok(
+  blankResult.unmatched.some(function (item) {
+    return (
+      item.match.group === "experience" &&
+      item.match.key === "description" &&
+      item.index === 0
+    );
+  }),
+  "blank description on an existing job should be asked"
+);
+
+window.document.querySelector("[name='job_duties_1']").value =
+  "Already typed by the user";
+const kept = JobHunter.fillPage(window.document, blankDescription);
+assert.strictEqual(value("job_duties_1"), "Already typed by the user");
+assert.ok(
+  !kept.unmatched.some(function (item) {
+    return item.element && item.element.name === "job_duties_1";
+  }),
+  "already-filled form fields should be left alone"
+);
+
 const form = window.document.getElementById("application-form");
 let submitted = false;
 form.addEventListener("submit", function () {
