@@ -1,6 +1,6 @@
-# jobHunter
+# Prefill
 
-Chrome extension that fills a job application form from a profile stored in the browser. It never submits the form.
+Chrome extension that fills application forms from a profile stored in the browser. Use it for jobs, internships, fellowships, grants, program and college applications, and similar forms. It never submits the form.
 
 ## Load the extension
 
@@ -11,10 +11,10 @@ Chrome extension that fills a job application form from a profile stored in the 
 
 ## Try the sample form
 
-1. Click the jobHunter icon.
+1. Click the Prefill icon.
 2. Click **Load sample**, then **Save**. The sample profile is fake (`Alex Example`, `alex.example@example.com`).
 3. Click **Sample**.
-4. Click the jobHunter icon again, then **Fill**.
+4. Click the Prefill icon again, then **Fill**.
 5. Check the filled fields. Answer any extra questions, then save. Those answers are reused next time.
 6. Submit only if you choose to. The extension does not click **Submit**.
 
