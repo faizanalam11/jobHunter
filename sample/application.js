@@ -18,7 +18,7 @@
     const panel = document.createElement("div");
     panel.id = "jobhunter-panel";
     panel.innerHTML =
-      "<header><strong>jobHunter</strong><button class='jobhunter-close' type='button' aria-label='Close'>×</button></header>" +
+      "<header><strong>Prefill</strong><button class='jobhunter-close' type='button' aria-label='Close'>×</button></header>" +
       "<div class='jobhunter-body'><p></p></div>";
     panel.querySelector("p").textContent = message;
     panel.querySelector(".jobhunter-close").addEventListener("click", removePanel);
@@ -64,7 +64,7 @@
     const panel = document.createElement("div");
     panel.id = "jobhunter-panel";
     panel.innerHTML =
-      "<header><strong>jobHunter</strong><button class='jobhunter-close' type='button' aria-label='Close'>×</button></header>" +
+      "<header><strong>Prefill</strong><button class='jobhunter-close' type='button' aria-label='Close'>×</button></header>" +
       "<div class='jobhunter-body'><p>Missing from your profile. Answers are saved for next time.</p>" +
       unmatched
         .map(function (item, i) {
