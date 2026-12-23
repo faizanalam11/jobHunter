@@ -26,126 +26,20 @@
     return true;
   };
 
-  function isOptionLabel(label) {
-    if (!label) return false;
-    const forId = label.getAttribute("for");
-    if (forId && root.document) {
-      const target = root.document.getElementById(forId);
-      if (
-        target &&
-        (target.type === "radio" || target.type === "checkbox")
-      ) {
-        return true;
-      }
-    }
-    return Boolean(
-      label.querySelector &&
-        label.querySelector("input[type='radio'], input[type='checkbox']")
-    );
-  }
-
-  JobHunter.isYesNoGroup = function isYesNoGroup(el) {
-    if (!el || !el.querySelectorAll) return false;
-    if (el.closest && el.closest("#jobhunter-panel")) return false;
-    const nested = el.querySelector(
-      "input:not([type='checkbox']):not([type='hidden']), textarea, select"
-    );
-    if (nested) return false;
-    const buttons = Array.prototype.filter.call(
-      el.querySelectorAll("button"),
-      function (btn) {
-        return !btn.disabled && String(btn.type || "button") !== "submit";
-      }
-    );
-    if (buttons.length < 2 || buttons.length > 4) return false;
-    const keys = buttons.map(function (btn) {
-      return JobHunter.normalizeText(
-        btn.getAttribute("data-option") || btn.textContent
-      );
-    });
-    return keys.indexOf("yes") !== -1 && keys.indexOf("no") !== -1;
-  };
-
-  function groupQuestionLabel(el) {
-    if (!el || !el.closest) return "";
-    const type = String(el.type || "").toLowerCase();
-    const grouped = type === "radio" || JobHunter.isYesNoGroup(el);
-    if (!grouped) return "";
-
-    const hosts = [];
-    const fieldset = el.closest("fieldset");
-    if (fieldset) hosts.push(fieldset);
-    const group = el.closest("[role='radiogroup'], [role='group']");
-    if (group) hosts.push(group);
-    const parent = JobHunter.isYesNoGroup(el) ? el.parentElement : null;
-    if (parent && parent !== root.document.body) hosts.push(parent);
-    if (
-      !fieldset &&
-      el.parentElement &&
-      el.parentElement.parentElement &&
-      el.parentElement.parentElement !== root.document.body
-    ) {
-      hosts.push(el.parentElement.parentElement);
-    }
-
-    for (let i = 0; i < hosts.length; i += 1) {
-      const host = hosts[i];
-      if (!host || !host.querySelector) continue;
-      const legend = host.querySelector(":scope > legend");
-      if (legend) {
-        const legendText = cleanLabel(legend.textContent);
-        if (legendText) return legendText;
-      }
-      const labels = host.querySelectorAll(":scope > label");
-      for (let j = 0; j < labels.length; j += 1) {
-        if (isOptionLabel(labels[j])) continue;
-        const text = cleanLabel(labelTextWithoutControls(labels[j]));
-        if (text) return text;
-      }
-    }
-    return "";
-  }
-
-  JobHunter.optionLabel = function optionLabel(el) {
-    if (!el) return "";
-    if (el.id && root.document) {
-      const forLabel = root.document.querySelector(
-        'label[for="' + cssEscape(el.id) + '"]'
-      );
-      if (forLabel) return cleanLabel(labelTextWithoutControls(forLabel));
-    }
-    const parentLabel = el.closest ? el.closest("label") : null;
-    if (parentLabel) return cleanLabel(labelTextWithoutControls(parentLabel));
-    if (el.getAttribute && el.getAttribute("aria-label")) {
-      return el.getAttribute("aria-label");
-    }
-    return String(el.value || "");
-  };
-
   JobHunter.fieldLabel = function fieldLabel(el) {
     const bits = [];
-    const grouped = groupQuestionLabel(el);
-    if (grouped) bits.push(grouped);
     if (el.id && root.document) {
       const forLabel = root.document.querySelector(
         'label[for="' + cssEscape(el.id) + '"]'
       );
-      if (forLabel && !isOptionLabel(forLabel)) {
-        bits.push(cleanLabel(labelTextWithoutControls(forLabel)));
-      }
+      if (forLabel) bits.push(cleanLabel(labelTextWithoutControls(forLabel)));
     }
     const parentLabel = el.closest ? el.closest("label") : null;
-    if (parentLabel && !isOptionLabel(parentLabel)) {
-      bits.push(cleanLabel(labelTextWithoutControls(parentLabel)));
-    }
+    if (parentLabel) bits.push(cleanLabel(labelTextWithoutControls(parentLabel)));
     if (el.getAttribute("aria-label")) bits.push(el.getAttribute("aria-label"));
     if (el.getAttribute("placeholder")) bits.push(el.getAttribute("placeholder"));
     if (el.name) bits.push(el.name);
     if (el.id) bits.push(el.id);
-    if (!grouped && el.type === "radio") {
-      const option = JobHunter.optionLabel(el);
-      if (option) bits.push(option);
-    }
     return bits.filter(Boolean);
   };
 
@@ -196,92 +90,14 @@
     return "";
   }
 
-  function radioGroup(el) {
-    if (!el || el.type !== "radio" || !el.name || !root.document) return [el];
-    const form = el.form || root.document;
-    return Array.prototype.slice
-      .call(form.querySelectorAll('input[type="radio"]'))
-      .filter(function (radio) {
-        return radio.name === el.name && JobHunter.isFillableField(radio);
-      });
-  }
-
-  function collectYesNoGroups(doc) {
-    const groups = [];
-    Array.prototype.forEach.call(doc.querySelectorAll("button"), function (btn) {
-      const host = btn.closest("[role='group']") || btn.parentElement;
-      if (
-        host &&
-        JobHunter.isYesNoGroup(host) &&
-        groups.indexOf(host) === -1
-      ) {
-        groups.push(host);
-      }
-    });
-    return groups;
-  }
-
-  function documentOrder(a, b) {
-    if (a === b) return 0;
-    const pos = a.compareDocumentPosition(b);
-    if (pos & 4) return -1;
-    if (pos & 2) return 1;
-    return 0;
-  }
-
   function collectFields(doc) {
-    const seenRadio = {};
-    const fields = [];
-    Array.prototype.forEach.call(
-      doc.querySelectorAll("input, textarea, select"),
-      function (el) {
-        if (!JobHunter.isFillableField(el)) return;
-        if (el.type === "radio" && el.name) {
-          if (seenRadio[el.name]) return;
-          seenRadio[el.name] = true;
-        }
-        fields.push(el);
-      }
-    );
-    collectYesNoGroups(doc).forEach(function (group) {
-      fields.push(group);
-    });
-    fields.sort(documentOrder);
-    return fields;
-  }
-
-  function markFilled(el) {
-    if (el && el.classList) el.classList.add("jobhunter-filled");
+    return Array.prototype.slice
+      .call(doc.querySelectorAll("input, textarea, select"))
+      .filter(JobHunter.isFillableField);
   }
 
   function setNativeValue(el, value) {
     const tag = el.tagName;
-    if (JobHunter.isYesNoGroup(el)) {
-      const wanted = JobHunter.normalizeText(value);
-      const yes = /^(yes|true|1|y)$/.test(wanted);
-      const no = /^(no|false|0|n)$/.test(wanted);
-      if (!yes && !no) return false;
-      let clicked = false;
-      Array.prototype.forEach.call(el.querySelectorAll("button"), function (btn) {
-        const key = JobHunter.normalizeText(
-          btn.getAttribute("data-option") || btn.textContent
-        );
-        const selected = (yes && key === "yes") || (no && key === "no");
-        btn.setAttribute("aria-pressed", selected ? "true" : "false");
-        if (selected) {
-          btn.click();
-          clicked = true;
-        }
-      });
-      const box = el.querySelector("input[type='checkbox']");
-      if (box) {
-        box.checked = yes;
-        box.dispatchEvent(new Event("input", { bubbles: true }));
-        box.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-      if (clicked) markFilled(el);
-      return clicked;
-    }
     if (tag === "SELECT") {
       const wanted = JobHunter.normalizeText(value);
       let matched = false;
@@ -299,20 +115,13 @@
       el.checked = yes;
     } else if (el.type === "radio") {
       const wanted = JobHunter.normalizeText(value);
-      let matched = false;
-      radioGroup(el).forEach(function (radio) {
-        const option = JobHunter.normalizeText(radio.value);
-        const label = JobHunter.normalizeText(JobHunter.optionLabel(radio));
-        const valueMatches = option && option !== "on" && option === wanted;
-        if (!matched && (valueMatches || label === wanted)) {
-          radio.checked = true;
-          radio.dispatchEvent(new Event("input", { bubbles: true }));
-          radio.dispatchEvent(new Event("change", { bubbles: true }));
-          markFilled(radio);
-          matched = true;
-        }
-      });
-      return matched;
+      const option = JobHunter.normalizeText(el.value);
+      const label = JobHunter.normalizeText(JobHunter.humanLabel(el));
+      if (option === wanted || label === wanted) {
+        el.checked = true;
+      } else {
+        return false;
+      }
     } else {
       const next =
         el.type === "date" || el.type === "month"
@@ -328,37 +137,16 @@
     }
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
-    markFilled(el);
+    el.classList.add("jobhunter-filled");
     return true;
   }
 
   function currentValue(el) {
-    if (JobHunter.isYesNoGroup(el)) {
-      const pressed = el.querySelector("button[aria-pressed='true']");
-      if (pressed) {
-        return String(
-          pressed.getAttribute("data-option") || pressed.textContent || ""
-        ).trim();
-      }
-      const box = el.querySelector("input[type='checkbox']");
-      if (box && box.checked) return "yes";
-      return "";
-    }
-    if (el.type === "radio") {
-      const selected = radioGroup(el).filter(function (radio) {
-        return radio.checked;
-      })[0];
-      if (!selected) return "";
-      return JobHunter.optionLabel(selected) || selected.value || "yes";
-    }
-    if (el.type === "checkbox") {
+    if (el.type === "checkbox" || el.type === "radio") {
       return el.checked ? el.value || "yes" : "";
     }
     return String(el.value || "").trim();
   }
-
-  JobHunter.writeField = setNativeValue;
-  JobHunter.readField = currentValue;
 
   function classify(el, state) {
     const signals = JobHunter.fieldLabel(el);
@@ -380,12 +168,10 @@
     if (section === "experience" && experienceKey) {
       return { group: "experience", key: experienceKey };
     }
-    const primary = JobHunter.normalizeText(signals[0] || "");
-    const shortPrimary = Boolean(primary) && primary.split(" ").length <= 5;
-    if (educationKey === "school" && shortPrimary) {
+    if (educationKey === "school") {
       return { group: "education", key: "school" };
     }
-    if (experienceKey === "company" && shortPrimary) {
+    if (experienceKey === "company") {
       return { group: "experience", key: "company" };
     }
     if (state.mode === "education" && educationKey && !contactKey && !linkKey) {

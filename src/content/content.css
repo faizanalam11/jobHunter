@@ -20,9 +20,6 @@
 
 #jobhunter-panel * {
   box-sizing: border-box;
-  line-height: 1.35 !important;
-  letter-spacing: normal !important;
-  text-transform: none !important;
 }
 
 #jobhunter-panel header {
@@ -49,14 +46,8 @@
 }
 
 #jobhunter-panel label {
-  display: block !important;
-  position: static !important;
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+  display: block;
   margin: 0 0 8px;
-  white-space: normal !important;
-  line-height: 1.35 !important;
 }
 
 #jobhunter-panel input,

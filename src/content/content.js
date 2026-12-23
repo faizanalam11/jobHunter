@@ -76,11 +76,32 @@
 
   function JobHunterFillSafe(el, value) {
     if (!el) return;
-    if (JobHunter.writeField) {
-      JobHunter.writeField(el, value);
-      return;
+    if (el.tagName === "SELECT") {
+      const wanted = JobHunter.normalizeText(value);
+      Array.prototype.forEach.call(el.options, function (option) {
+        if (
+          JobHunter.normalizeText(option.textContent) === wanted ||
+          JobHunter.normalizeText(option.value) === wanted
+        ) {
+          el.value = option.value;
+        }
+      });
+    } else if (el.type === "checkbox") {
+      el.checked = /^(yes|true|1|y|on|checked)$/i.test(value);
+    } else if (el.type === "radio") {
+      const wanted = JobHunter.normalizeText(value);
+      if (
+        JobHunter.normalizeText(el.value) === wanted ||
+        JobHunter.normalizeText(JobHunter.humanLabel(el)) === wanted
+      ) {
+        el.checked = true;
+      }
+    } else {
+      el.value =
+        el.type === "date" || el.type === "month"
+          ? JobHunter.toDateInputValue(value, el.type)
+          : value;
     }
-    el.value = value;
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
     el.classList.add("jobhunter-filled");
