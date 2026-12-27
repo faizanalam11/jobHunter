@@ -2,7 +2,13 @@
 
 Chrome extension that fills application forms from a profile stored in the browser. Use it for jobs, internships, fellowships, grants, program and college applications, and similar forms. It never submits the form.
 
-## Load the extension
+## Install Prefill
+
+Install **Prefill** from the Chrome Web Store:
+
+[https://chromewebstore.google.com/detail/olaaeanoakclfjgeoccjlpcpigihbipk](https://chromewebstore.google.com/detail/olaaeanoakclfjgeoccjlpcpigihbipk)
+
+## Install from source (for development)
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode**.
